@@ -4,3 +4,6 @@ python-dotenv
 pydantic
 pypdf
 python-multipart
+sentence-transformers
+faiss-cpu
+numpy

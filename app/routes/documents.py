@@ -18,6 +18,7 @@ from app.services.pdf_processor import (
     process_pdf,
     sanitize_filename,
 )
+from app.services.vector_store import delete_subject_index
 
 router = APIRouter(prefix="/api/documents", tags=["Documents"])
 
@@ -211,4 +212,10 @@ def delete_document(subject: str, doc_id: str):
     if not removed:
         raise HTTPException(status_code=404, detail="Document not found.")
 
-    return {"deleted": True, "subject": slug, "doc_id": valid_id}
+    index_cleared = delete_subject_index(slug)
+    return {
+    "deleted": True,
+    "subject": slug,
+    "doc_id": valid_id,
+    "index_cleared": index_cleared,
+    }
